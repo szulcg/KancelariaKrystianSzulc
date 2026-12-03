@@ -1,4 +1,3 @@
-import courtUrl from "../img/court1.png";
 import { HISTORY } from "../content";
 import { usePageTitle } from "../usePageTitle";
 

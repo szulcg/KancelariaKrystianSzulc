@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import newsData from "../news.json";
-import booksUrl from "../img/lawbooks.png";
+
 import {
   EMAIL_HREF,
   MAXIM_INTERVAL_MS,
