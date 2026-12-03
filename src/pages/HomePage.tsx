@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import newsData from "../news.json";
 import booksUrl from "../img/lawbooks.png";
 import {
   EMAIL_HREF,
@@ -55,6 +56,39 @@ export function HomePage(): React.JSX.Element {
           </article>
         ))}
       </section>
+
+      {newsData.items.length > 0 ? (
+        <section className="news-section" aria-label="Aktualności">
+          <h2>Aktualności i komunikaty</h2>
+          <div className="news-list">
+            {newsData.items.slice(0, 3).map((item, index) => (
+              <article key={`${item.date}-${index}`} className="news-item">
+                <time className="news-date">{item.date}</time>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+                {item.body ? (
+                  <details className="news-details">
+                    <summary>Czytaj pełną analizę</summary>
+                    <div className="news-body">
+                      {item.body.split("\n\n").map((paragraph, pIndex) => (
+                        <p
+                          key={pIndex}
+                          style={{
+                            marginBottom: "1rem",
+                            whiteSpace: "pre-line",
+                          }}
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                  </details>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <nav className="more" aria-label="Dodatkowe odnośniki">
         <Link to="/uslugi">Zakres usług</Link>

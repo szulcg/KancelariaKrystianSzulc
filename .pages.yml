@@ -1,0 +1,20 @@
+content:
+  - name: news
+    label: Aktualności i komunikaty
+    type: file
+    path: src/news.json
+    fields:
+      - name: items
+        label: Lista wpisów
+        type: object
+        list: true
+        fields:
+          - name: date
+            label: Data publikacji
+            type: date
+          - name: title
+            label: Nagłówek wpisu
+            type: string
+          - name: summary
+            label: Treść komunikatu
+            type: text
