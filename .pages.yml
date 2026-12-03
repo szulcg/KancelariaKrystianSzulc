@@ -20,4 +20,4 @@ content:
             type: text
           - name: body
             label: Pełna treść artykułu (opcjonalna, rozwijana)
-            type: text
+            type: rich-text
