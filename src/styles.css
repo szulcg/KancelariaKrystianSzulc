@@ -262,7 +262,9 @@ img {
 }
 
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   background: var(--wine);
   color: #fff;
   text-decoration: none;
@@ -334,7 +336,6 @@ img {
 /* Sekcja aktualności i komunikatów */
 .news-section {
   margin-top: 2.25rem;
-  padding-top: 1.75rem;
   border-top: 1px solid var(--line);
 }
 

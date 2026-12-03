@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import newsData from "../news.json";
 
+import { MailIcon, PhoneIcon } from "../components/Icons";
 import {
   EMAIL_HREF,
   MAXIM_INTERVAL_MS,
@@ -20,9 +21,6 @@ interface NewsItem {
 
 const newsItems: NewsItem[] = newsData.items;
 
-/**
- * Landing view: practice line, rotating maxim, and three proof points.
- */
 export function HomePage(): React.JSX.Element {
   usePageTitle("");
   const maxim = useRotatingMaxim(MAXIM_INTERVAL_MS);
@@ -40,21 +38,16 @@ export function HomePage(): React.JSX.Element {
           </p>
           <div className="actions">
             <a className="button" href={PHONE_HREF}>
-              {`Zadzwoń: ${PHONE_DISPLAY}`}
+              <PhoneIcon className="icon" />
+              <span>{`Zadzwoń: ${PHONE_DISPLAY}`}</span>
             </a>
             <a className="button button-quiet" href={EMAIL_HREF}>
-              Napisz
+              <MailIcon className="icon" />
+              <span>Napisz</span>
             </a>
           </div>
           {maxim !== "" ? <p className="maxim">{maxim}</p> : null}
         </div>
-
-        {/* <div className="hero-media">
-          <img
-            src={booksUrl}
-            alt="Księgozbiór prawniczy w kancelarii radcy prawnego"
-          />
-        </div> */}
       </section>
 
       <section className="proof" aria-label="Zakres praktyki">
@@ -80,15 +73,7 @@ export function HomePage(): React.JSX.Element {
                     <summary>Czytaj pełną analizę</summary>
                     <div className="news-body">
                       {item.body.split("\n\n").map((paragraph, pIndex) => (
-                        <p
-                          key={pIndex}
-                          style={{
-                            marginBottom: "1rem",
-                            whiteSpace: "pre-line",
-                          }}
-                        >
-                          {paragraph}
-                        </p>
+                        <p key={pIndex}>{paragraph}</p>
                       ))}
                     </div>
                   </details>
