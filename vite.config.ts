@@ -6,7 +6,7 @@ import react from "@vitejs/plugin-react";
  * project hosting resolves scripts and images.
  */
 export default defineConfig(({ command }) => {
-  const base = command === "build" ? "/kanc/" : "/";
+  const base = command === "build" ? "/KancelariaKrystianSzulc/" : "/";
   return {
     base,
     plugins: [react()],
