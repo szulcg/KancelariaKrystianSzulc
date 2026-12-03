@@ -12,10 +12,6 @@ import {
 } from "../content";
 import { MailIcon, PhoneIcon } from "./Icons";
 
-/**
- * Shared chrome: burgundy header, route links, and the page outlet.
- * The menu button is for narrow screens; wide screens show the links in a row.
- */
 export function Layout(): React.JSX.Element {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
@@ -32,28 +28,7 @@ export function Layout(): React.JSX.Element {
           className={menuOpen ? "nav nav-open" : "nav"}
           aria-label="Główne"
         >
-          <ul className="frame nav-list">
-            {ROUTES.map((route) => (
-              <li key={route.to}>
-                <NavLink
-                  to={route.to}
-                  end={route.end}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {route.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-          <div className="top-actions">
-            <a className="top-link" href={PHONE_HREF}>
-              <PhoneIcon className="icon" />
-              <span>{PHONE_DISPLAY}</span>
-            </a>
-            <a className="top-link" href={EMAIL_HREF}>
-              <MailIcon className="icon" />
-              <span>{EMAIL}</span>
-            </a>
+          <div className="frame nav-inner">
             <button
               type="button"
               className="menu-button"
@@ -63,6 +38,29 @@ export function Layout(): React.JSX.Element {
             >
               Menu
             </button>
+            <ul className="nav-list">
+              {ROUTES.map((route) => (
+                <li key={route.to}>
+                  <NavLink
+                    to={route.to}
+                    end={route.end}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {route.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <div className="top-actions">
+              <a className="top-link" href={PHONE_HREF}>
+                <PhoneIcon className="icon" />
+                <span>{PHONE_DISPLAY}</span>
+              </a>
+              <a className="top-link" href={EMAIL_HREF}>
+                <MailIcon className="icon" />
+                <span>{EMAIL}</span>
+              </a>
+            </div>
           </div>
         </nav>
       </header>
