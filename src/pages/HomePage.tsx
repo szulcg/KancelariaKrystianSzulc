@@ -11,6 +11,15 @@ import {
 import { usePageTitle } from "../usePageTitle";
 import { useRotatingMaxim } from "../useRotatingMaxim";
 
+interface NewsItem {
+  date: string;
+  title: string;
+  summary: string;
+  body?: string;
+}
+
+const newsItems: NewsItem[] = newsData.items;
+
 /**
  * Landing view: practice line, rotating maxim, and three proof points.
  */
@@ -57,11 +66,11 @@ export function HomePage(): React.JSX.Element {
         ))}
       </section>
 
-      {newsData.items.length > 0 ? (
+      {newsItems.length > 0 ? (
         <section className="news-section" aria-label="Aktualności">
           <h2>Aktualności i komunikaty</h2>
           <div className="news-list">
-            {newsData.items.slice(0, 3).map((item, index) => (
+            {newsItems.slice(0, 3).map((item, index) => (
               <article key={`${item.date}-${index}`} className="news-item">
                 <time className="news-date">{item.date}</time>
                 <h3>{item.title}</h3>

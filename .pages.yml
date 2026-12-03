@@ -16,5 +16,8 @@ content:
             label: Nagłówek wpisu
             type: string
           - name: summary
-            label: Treść komunikatu
+            label: Krótki wstęp (widoczny od razu)
+            type: text
+          - name: body
+            label: Pełna treść artykułu (opcjonalna, rozwijana)
             type: text
