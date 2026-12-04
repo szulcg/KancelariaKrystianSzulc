@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import newsData from "../news.json";
+import { PharmaCrossIcon } from "../components/Icons/PharmaCross";
+import { InstitutionIcon } from "../components/Icons/Institution";
+import { BriefcaseIcon } from "../components/Icons/Briefcase";
 
 import { MailIcon, PhoneIcon } from "../components/Icons";
 import {
@@ -20,6 +23,19 @@ interface NewsItem {
 }
 
 const newsItems: NewsItem[] = newsData.items;
+
+function getProofIcon(title: string, index: number): React.JSX.Element {
+  const normalized = title.toLowerCase();
+  if (normalized.includes("izba") || normalized.includes("samorząd")) {
+    return <InstitutionIcon className="proof-icon" />;
+  }
+  if (normalized.includes("farmaceutyczne") || normalized.includes("aptek")) {
+    return <PharmaCrossIcon className="proof-icon" />;
+  }
+  if (index === 0) return <BriefcaseIcon className="proof-icon" />;
+  if (index === 1) return <PharmaCrossIcon className="proof-icon" />;
+  return <InstitutionIcon className="proof-icon" />;
+}
 
 export function HomePage(): React.JSX.Element {
   usePageTitle("");
@@ -51,9 +67,14 @@ export function HomePage(): React.JSX.Element {
       </section>
 
       <section className="proof" aria-label="Zakres praktyki">
-        {PROOF_POINTS.map((point) => (
+        {PROOF_POINTS.map((point, index) => (
           <article key={point.title} className="proof-card">
-            <h2>{point.title}</h2>
+            <div className="proof-header">
+              <span className="proof-icon-wrapper">
+                {getProofIcon(point.title, index)}
+              </span>
+              <h2>{point.title}</h2>
+            </div>
             <p>{point.text}</p>
           </article>
         ))}
